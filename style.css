@@ -1,0 +1,287 @@
+/* 全局样式重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #030712 0%, #0f172a 30%, #1e293b 60%, #0f172a 100%) !important;
+    color: #ffffff;
+    overflow: hidden;
+    min-height: 100vh;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+}
+
+html {
+    background: linear-gradient(135deg, #030712 0%, #0f172a 30%, #1e293b 60%, #0f172a 100%) !important;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    min-height: 100vh;
+    justify-content: flex-start;
+}
+
+/* 标题样式 */
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    color: #4ade80;
+    text-shadow: 0 0 20px rgba(74, 222, 128, 0.8);
+    font-size: 3em;
+    margin: 0;
+    animation: titleGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow {
+    from {
+        text-shadow: 0 0 20px rgba(74, 222, 128, 0.8);
+    }
+    to {
+        text-shadow: 0 0 30px rgba(74, 222, 128, 1), 0 0 40px rgba(74, 222, 128, 0.6);
+    }
+}
+
+/* 3D场景样式 */
+.scene {
+    width: 600px;
+    height: 600px;
+    margin: 20px auto;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.christmas-tree {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transform-origin: 50% 50% 0px;
+    animation: rotateTree 10s infinite linear;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 旋转动画 */
+@keyframes rotateTree {
+    from {
+        transform: rotateY(0deg);
+    }
+    to {
+        transform: rotateY(360deg);
+    }
+}
+
+.christmas-tree.paused {
+    animation-play-state: paused;
+}
+
+/* 粒子基础样式 */
+.particle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    transition: all 0.3s ease;
+    transform-style: preserve-3d;
+    left: 50%;
+    top: 50%;
+}
+
+/* 树冠粒子样式 */
+.particle.tree-crown {
+    background: radial-gradient(circle, #f472b6, #fda4af);
+    box-shadow: 0 0 10px rgba(244, 114, 182, 0.8);
+}
+
+/* 树干粒子样式 */
+.particle.tree-trunk {
+    background: radial-gradient(circle, #ef4444, #dc2626);
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.6);
+}
+
+
+
+
+
+
+
+/* 星星粒子样式 - 增强版 */
+.particle.star {
+    position: absolute;
+    color: #ec4899;
+    pointer-events: none;
+    text-shadow: 0 0 15px rgba(236, 72, 153, 1), 0 0 25px rgba(236, 72, 153, 0.8), 0 0 35px rgba(236, 72, 153, 0.6);
+    transform-style: preserve-3d;
+    left: 50%;
+    top: 50%;
+    width: auto;
+    height: auto;
+    background: none;
+    border-radius: 0;
+    box-shadow: none;
+    z-index: 100; /* 确保星星在最上层 */
+    filter: brightness(1.5) contrast(1.2);
+    font-weight: bold;
+}
+
+/* 礼物盒样式 */
+.particle.gift {
+    position: absolute;
+    pointer-events: none;
+    transform-style: preserve-3d;
+    left: 50%;
+    top: 50%;
+    background: none;
+    border-radius: 0;
+    box-shadow: none;
+    z-index: 50;
+}
+
+/* 装饰球样式 */
+.particle.ornament {
+    position: absolute;
+    pointer-events: none;
+    transform-style: preserve-3d;
+    left: 50%;
+    top: 50%;
+    background: none;
+    border-radius: 0;
+    box-shadow: none;
+    z-index: 60;
+}
+
+/* 顶部大星星样式 */
+.particle.top-star {
+    position: absolute;
+    pointer-events: none;
+    transform-style: preserve-3d;
+    left: 50%;
+    top: 50%;
+    background: none;
+    border-radius: 0;
+    box-shadow: none;
+    z-index: 200; /* 确保在最顶层 */
+}
+
+/* 顶部星星内部元素样式 */
+.particle.top-star > div {
+    position: absolute;
+    transform-style: preserve-3d;
+    backface-visibility: visible;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+}
+
+
+
+/* 鼠标悬停效果 */
+.scene:hover .christmas-tree {
+    animation-duration: 5s;
+}
+
+/* 粒子发光效果 */
+.particle:hover {
+    filter: brightness(1.5);
+    transform: scale(1.2);
+    z-index: 10;
+}
+
+/* 星星悬停效果 - 保持亮度 */
+.particle.star:hover {
+    filter: brightness(2) contrast(1.5);
+    transform: scale(1.3);
+    z-index: 101;
+}
+
+/* 雪花效果 */
+.snowflake {
+    position: fixed;
+    top: -10px;
+    color: #ffffff;
+    user-select: none;
+    pointer-events: none;
+    animation: snowfall linear infinite;
+    z-index: 1;
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0.8;
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .header {
+        margin-bottom: 20px;
+    }
+    
+    .header h1 {
+        font-size: 2.2em;
+        margin-bottom: 15px;
+    }
+    
+    .scene {
+        width: 400px;
+        height: 400px;
+        margin: 60px auto 20px;
+    }
+    
+    .controls h1 {
+        font-size: 2em;
+    }
+    
+    .control-group {
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    .control-group input[type="range"] {
+        width: 200px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header {
+        margin-bottom: 15px;
+    }
+    
+    .header h1 {
+        font-size: 1.8em;
+        margin-bottom: 10px;
+    }
+    
+    .scene {
+        width: 300px;
+        height: 300px;
+        margin: 80px auto 20px;
+    }
+    
+    .controls h1 {
+        font-size: 1.5em;
+    }
+    
+    .container {
+        padding: 10px;
+    }
+}
